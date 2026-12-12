@@ -4,7 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>personal-website-f26</title>
+    <meta name="description" content="Boaz Park’s portfolio of software projects, education, and experience." />
+    <title>Boaz Park · Portfolio</title>
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {
+        // Use the default theme when storage is unavailable.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
