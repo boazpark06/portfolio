@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import SkillBelts from "./SkillBelt.jsx";
-import HeroKnot from "./HeroKnot.jsx";
+import HeroFigures from "./HeroFigures.jsx";
 import linkedinLogo from "./assets/linkedin.svg";
 import queensShield from "./assets/queens-shield.png";
 import scotiabankLogo from "./assets/scotiabank.svg";
@@ -132,8 +132,8 @@ function App() {
               <p className="eyebrow"><span className="intro-rule" />Queen’s University Computer Science Student</p>
               <h1><span>Boaz</span> <em>Park</em></h1>
               <div className="hero-buttons">
-                <a href="#projects" className="button">Projects <span aria-hidden="true">↘</span></a>
                 <a href="#experience" className="text-action">Experience <span aria-hidden="true">→</span></a>
+                <a href="#projects" className="button">Projects <span aria-hidden="true">↘</span></a>
               </div>
               <div className="hero-links">
                 <a href="https://github.com/boazpark06" target="_blank" rel="noreferrer">
@@ -146,7 +146,7 @@ function App() {
                 </a>
               </div>
             </div>
-            <HeroKnot />
+            <HeroFigures />
           </div>
         </section>
 
@@ -171,7 +171,7 @@ function App() {
               <div className="about-card about-personal">
                 <h3>Off the clock</h3>
                 <p>
-                  I like swimming, skiing, biking, and heading out for a walk.
+                  I like swimming, skiing, biking, and heading out for a hike.
                   When I’m in the mood for a game, my favourite is <cite>The Legend of Zelda: Breath of the Wild</cite>.
                   For movie/TV night, it’s <cite>Spider-Man 2</cite> (2004) or <cite>Attack on Titan</cite>.
                 </p>
