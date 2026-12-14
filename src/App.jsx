@@ -338,9 +338,9 @@ function App() {
                 <div className="project-tech">C++ / raylib</div>
                 <h3>Snooze. Lose. Repeat</h3>
                 <p>
-                  The mission is to get to school while sleep deprived. Four levels of hidden traps and sarcastic commentary
-                  making the trip harder than it sounds. I was one of the level architects and programmers on
-                  the team behind this 2D platformer game. Final Project submission for Cisc 320.
+                  The mission is to get to school while sleep deprived and a mysterious entity haunting you. Four levels of hidden traps and sarcastic commentary
+                  making the trip harder than it seems. I was one of the level architects and programmers on
+                  the team behind this 2D platformer game. 
                 </p>
                 <a className="text-action" href="https://github.com/boazpark06/snooze-loose-repeat"
                   target="_blank" rel="noreferrer">
