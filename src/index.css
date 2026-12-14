@@ -199,30 +199,77 @@ h1 em { font-weight: 400; }
   background-repeat: no-repeat;
 }
 .hero-art::after { transform: scaleX(-1); }
-.infinity-logo, .infinity-canvas {
+.figure-viewer { min-width: 0; }
+.figure-surface, .figure-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.figure-surface { display: grid; place-items: center; }
+.figure-effects { overflow: hidden; }
+.figure-burst, .figure-burst i { position: absolute; }
+.figure-burst i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #8be1f3;
+  box-shadow: 0 0 4px #5ecce688;
+}
+.figure-burst i:nth-child(3n) { width: 2px; height: 2px; background: var(--ink); }
+:root[data-theme="light"] .figure-burst i { background: #21768b; }
+.symbol-preview { position: absolute; width: 48%; height: 68%; object-fit: contain; }
+:root:not([data-theme="light"]) .hero-art[data-figure="github"] .symbol-preview { filter: invert(1); }
+.hero-art[data-rendered] .symbol-preview { visibility: hidden; }
+.symbol-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  visibility: hidden;
   pointer-events: none;
 }
-.infinity-canvas { max-width: 100%; max-height: 100%; visibility: hidden; }
-.hero-art[data-rendered] .infinity-canvas { visibility: visible; }
-.hero-art[data-rendered] .infinity-logo { visibility: hidden; }
-.infinity-sparks { fill: #51beee; }
-.infinity-edge { stroke: #79818c; }
-.loop-upper { stop-color: #eef1f4; }
-.loop-middle { stop-color: #a6aeb7; }
-.loop-lower { stop-color: #d9dfe7; }
-.light-halo { stroke: #38bbff; }
-.light-trail { stroke: #28b9ff; }
-.light-core { stroke: #f0ffff; }
-.infinity-lights { stroke-dashoffset: -12; }
-:root[data-theme="light"] .infinity-edge { stroke: #242a32; }
-:root[data-theme="light"] .loop-upper { stop-color: #515a66; }
-:root[data-theme="light"] .loop-middle { stop-color: #252c36; }
-:root[data-theme="light"] .loop-lower { stop-color: #454e5a; }
-.knot-shadow {
+.hero-art[data-rendered] .symbol-canvas { visibility: visible; }
+.logo-timeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: min(100%, 420px);
+  margin: 6px auto 0;
+}
+.logo-timeline button {
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font: 500 clamp(10px, 1vw, 12px)/1.2 var(--mono);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.logo-timeline button:is(:hover, :focus-visible, [aria-current]) { color: var(--ink); }
+.logo-timeline button span {
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--strong-line);
+}
+.logo-timeline button span::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.logo-timeline button[data-complete] span::after { transform: scaleX(1); }
+.logo-timeline button[aria-current] span { background: color-mix(in srgb, #41acca 45%, var(--strong-line)); }
+.logo-timeline button[aria-current] span::after { transform: scaleX(var(--progress, 0)); background: #6bd0e5; }
+:root[data-theme="light"] .logo-timeline button[aria-current] span::after { background: #08788e; }
+.symbol-shadow {
   position: absolute;
   bottom: 16%;
   width: 49%;
@@ -468,7 +515,7 @@ footer { border-top: 1px solid var(--line); }
 @media (max-width: 560px) {
   .hero-grid { grid-template-columns: 1fr; padding-block: 40px; gap: 30px; }
   .hero-art { aspect-ratio: 1.85; }
-  .knot-shadow { bottom: 11%; }
+  .symbol-shadow { bottom: 11%; }
   .university-logo { width: 56px; height: 56px; }
   .course-list { grid-template-columns: 1fr; }
   .course-list li { min-height: 56px; padding-block: 14px; }
@@ -501,12 +548,6 @@ footer { border-top: 1px solid var(--line); }
   .hero-links a:is(:hover, :focus-visible) img { transform: translateY(-1px) scale(1.08); }
   .hero-links a:is(:hover, :focus-visible) span { transform: translate(2px, -2px); }
 }
-@keyframes infinity-current {
-  from { stroke-dashoffset: -12; }
-  to { stroke-dashoffset: -112; }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .infinity-lights { animation: infinity-current 5s linear infinite paused; }
-  .hero-art[data-running="true"] .infinity-lights { animation-play-state: running; }
-  .knot-shadow { translate: var(--shadow-shift, 0px) 0; }
+  .symbol-shadow { translate: var(--shadow-shift, 0px) 0; }
 }
